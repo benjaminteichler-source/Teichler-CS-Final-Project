@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System & Network Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>System & Network Dashboard</h1>
+
+    <div class="stats">
+        <p>CPU Usage: <span id="cpu">{{ cpu }}%</span></p>
+        <p>Memory Usage: <span id="memory">{{ memory }}%</span></p>
+        <p>Disk Usage: <span id="disk">{{ disk }}%</span></p>
+        <p>GPU Usage: <span id="gpu">{{ gpu if gpu is not none else "N/A" }}%</span></p>
+    </div>
+
+    <h2>Ping Test</h2>
+    <form method="POST">
+        <input type="text" name="host" placeholder="Enter IP or hostname" value="{{ host or '' }}">
+        <button type="submit">Ping</button>
+    </form>
+    {% if ping_result is not none %}
+        <p>Ping: {{ ping_result }} seconds</p>
+    {% endif %}
+
+    <h2>CPU Usage History</h2>
+    <canvas id="cpuChart" width="600" height="200"></canvas>
+
+    <h2>Memory Usage</h2>
+    <canvas id="memoryChart"></canvas>
+
+    <h2>Disk Usage</h2>
+    <canvas id="diskChart"></canvas>
+
+    <h2>GPU Usage</h2>
+    <canvas id="gpuChart"></canvas>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
